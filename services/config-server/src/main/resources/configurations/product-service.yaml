@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/product
+    username: omar
+    password: omar
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database: PostgreSQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    baseline-on-migrate: true
+    enabled: true
+    url: jdbc:postgresql://localhost:5432/product
+    user: omar
+    password: omar
+    locations: classpath:db/migration
+
+server:
+  port: 8050

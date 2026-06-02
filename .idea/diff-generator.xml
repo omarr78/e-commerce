@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DiffGenerationConfig">
+    <option name="snapshotDb" value="false" />
+    <option name="snapshotModelValue" value="product:product" />
+    <option name="sourceModelValue" value="product:product" />
+    <option name="targetDbValue" value="1e29278f-aa4d-4605-a252-772209f6c2f5" />
+  </component>
+</project>

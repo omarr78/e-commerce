@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/OrderProducer (snapshot).java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/OrderProducer (snapshot).java" />
+              <option name="originalContent" value="package com.omar.ecommerce.kafka;&#10;&#10;import lombok.extern.slf4j.Slf4j;&#10;import org.springframework.beans.factory.annotation.Autowired;&#10;import org.springframework.bootstrap.autoconfigure.condition.ConditionalOnClass;&#10;import org.springframework.kafka.core.KafkaTemplate;&#10;import org.springframework.kafka.support.KafkaHeaders;&#10;import org.springframework.messaging.Message;&#10;import org.springframework.messaging.support.MessageBuilder;&#10;import org.springframework.stereotype.Service;&#10;&#10;@Service&#10;@Slf4j&#10;@ConditionalOnClass(KafkaTemplate.class)&#10;public class OrderProducer {&#10;&#10;    private final KafkaTemplate&lt;String, Object&gt; kafkaTemplate;&#10;&#10;    @Autowired(required = false)&#10;    public OrderProducer(KafkaTemplate&lt;String, Object&gt; kafkaTemplate) {&#10;        this.kafkaTemplate = kafkaTemplate;&#10;    }&#10;&#10;    public void sendOrderConfirmation(OrderConfirmation orderConfirmation) {&#10;        log.info(&quot;Sending order Confirmation&quot;);&#10;        Message&lt;OrderConfirmation&gt; message = MessageBuilder&#10;                .withPayload(orderConfirmation)&#10;                .setHeader(KafkaHeaders.TOPIC, &quot;order-topic&quot;)&#10;                .build();&#10;        kafkaTemplate.send(message);&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="package com.omar.ecommerce.kafka;&#10;&#10;import lombok.extern.slf4j.Slf4j;&#10;import org.springframework.beans.factory.annotation.Autowired;&#10;import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;&#10;import org.springframework.kafka.core.KafkaTemplate;&#10;import org.springframework.kafka.support.KafkaHeaders;&#10;import org.springframework.messaging.Message;&#10;import org.springframework.messaging.support.MessageBuilder;&#10;import org.springframework.stereotype.Service;&#10;&#10;@Service&#10;@Slf4j&#10;@ConditionalOnClass(KafkaTemplate.class)&#10;public class OrderProducer {&#10;&#10;    private final KafkaTemplate&lt;String, Object&gt; kafkaTemplate;&#10;&#10;    @Autowired(required = false)&#10;    public OrderProducer(KafkaTemplate&lt;String, Object&gt; kafkaTemplate) {&#10;        this.kafkaTemplate = kafkaTemplate;&#10;    }&#10;&#10;    public void sendOrderConfirmation(OrderConfirmation orderConfirmation) {&#10;        log.info(&quot;Sending order Confirmation&quot;);&#10;        Message&lt;OrderConfirmation&gt; message = MessageBuilder&#10;                .withPayload(orderConfirmation)&#10;                .setHeader(KafkaHeaders.TOPIC, &quot;order-topic&quot;)&#10;                .build();&#10;        kafkaTemplate.send(message);&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
